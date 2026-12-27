@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ds}{D_{3,3}}
+\newcommand{\nb}{\mathcal N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{Detecting the double star with three leaves at each centre\\as an induced minor}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a polynomial-time algorithm for detecting the eight-vertex balanced
+double star as an induced minor. In a minimum model the neighbours of the
+leaves in a centre bag can induce arbitrarily many components. We prove
+that adding the neighbours in the bag of at most three vertices of the
+opposite bag reduces the number of components meeting those leaf
+neighbourhoods to at most seven. This yields a reduction to disjoint
+connected subgraphs with at most fourteen prescribed vertices.
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+All graphs are finite and simple. An induced minor results from vertex
+deletions and edge contractions, with loops and parallel edges suppressed.
+\leavevmode\phantomsection\label{def:d1}For positive integers $p,q$, the double star $D_{p,q}$ is obtained from
+an edge by attaching $p$ new leaves at one endpoint and $q$ at the other.
+Fiala, Kami\'nski and Paulusma~\cite{fkp} give
+a polynomial-time test for fixed $p\ge 2$ and $q=2$ and ask for the
+complexity when $p=q=3$. Eagling-Vose, Martin, Paulusma and
+Trotignon~\cite[Section~8]{empt} also pose this case.
+\leavevmode\phantomsection\label{def:d2}We write $n$ for the number of vertices in the input graph $G$. The target $H$ is fixed. All $O(\cdot)$ constants may depend on this target.
+
+\begin{theorem}\label{thm:main}
+There is an $O(n^{41})$-time algorithm to decide whether an $n$-vertex graph
+$G$ contains $\ds$ as an induced minor.
+\end{theorem}
+
+The main difficulty arises after choosing six vertices for the leaves.
+The two centres must be connected and disjoint. A vertex adjacent to a
+leaf is forbidden to one of the centres, and potentially many such
+vertices are needed in the other. We show how to group these vertices
+into a bounded number of connected sets before solving a disjoint
+connected subgraphs problem. The proof uses substitutions that change
+the choice of leaves.
+
+\section{Models and contacts}\label{sec:s1516}
+\leavevmode\phantomsection\label{def:d3}Write $G[S]$ for the subgraph of $G$ induced by $S\subseteq V(G)$,
+$N(v)$ for the open neighbourhood of a vertex $v$, and
+$\nb(S)=\bigcup_{v\in S}N(v)$. In particular $\nb(S)$ can meet $S$.
+A vertex sees a set if it has a neighbour in it and misses the set
+otherwise. A set misses another if every member misses it. Two disjoint sets touch if an edge joins them and are
+anticomplete otherwise. A set is connected if it induces a connected
+subgraph. We identify paths with their vertex sets in set operations.
+
+\leavevmode\phantomsection\label{def:d24}We use $\card S$ for the cardinality of a set $S$. A model assigns disjoint nonempty connected sets, called bags, to the
+vertices of the target graph. Two bags touch exactly when the
+corresponding vertices are adjacent. Such a model characterizes an
+induced minor, by taking the preimages of contractions in one direction
+and by deleting unused vertices and contracting each bag in the other.
+
+\leavevmode\phantomsection\label{def:d4}Consider a model of $\ds$ of minimum order, the total number of vertices
+in all bags, over \emph{all} choices of the model. Each leaf bag is a
+singleton since one vertex seeing its centre suffices. \phantomsection\label{def:d5}Let $A,B$ be the
+centre bags, and $X,Y$ their respective triples of leaf vertices.
+Thus $X\cup Y$ is independent, $X$ is anticomplete to $B$, and $Y$ is
+anticomplete to $A$. The \emph{contacts} of $A$ are the vertices of
+$A\cap\nb(X)$, and likewise for $B$.
+
+\begin{proposition}\label{prop:example}
+For every integer $k\ge 2$ there is a graph in which every minimum
+model of $\ds$ has a centre whose contacts induce $k$ isolated vertices.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:d6}Take a path $P=p_1\cdots p_{2k-1}$. Thus $p_i$ is the vertex in position $i$ for $1\le i\le 2k-1$. \phantomsection\label{def:d7}Add vertices $u,w$ pendant at its
+first and last vertices, respectively, and a vertex $x$ seeing precisely
+the odd positions of $P$. Add a vertex $b$ adjacent to all of $P$ and
+to three new pendant vertices. There are no other edges. The sets
+$P,\{b\}$ give the centres of a model with leaves $u,w,x$ on the path side.
+
+If a minimum model omits $b$, at least one of its centres also avoids $x$.
+Deleting $b,x$ leaves a path and three isolated vertices. The chosen
+centre therefore has at most two edges leaving it in this graph, and
+can touch at most one further bag containing $x$. It needs four neighbours
+in the model. Moreover $b$ cannot be a leaf, since the opposite centre
+and its three leaves would need four distinct nonneighbours of $b$,
+and it has only three. Thus $b$ belongs to a centre. The opposite
+leaves must be $u,w,x$, forcing their centre to contain both ends of
+$P$. Only vertices of $P$ and the three pendant neighbours of $b$
+are available to this centre, so it contains precisely $P$.
+This forces the whole model. Its path contacts are exactly the odd
+positions, and adding the neighbours of $b$ connects them all.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:d8}For a set of vertices $M\subseteq B$, called marks, let
+\[
+ H_A(M)=G\big[A\cap(\nb(X)\cup\nb(M))\big].
+\]
+Only components containing contacts of $A$ count towards our bound.
+Define $H_B$ symmetrically.
+
+\begin{lemma}\label{lem:structure}
+The maximum degree of $G[A]$ is at most four. Among the four indexed
+attachment sets
+\[
+ A\cap\nb(B),\qquad A\cap N(x)\quad(x\in X),
+\]
+at most two have size greater than one. If exactly two do, then
+$G[A]$ is a path whose ends are the two distinct singleton attachments.
+\end{lemma}
+\begin{proof}
+The assertions are immediate if $\card A=1$. Otherwise every leaf of
+every spanning tree of $G[A]$ is the sole member of some attachment set.
+Deleting any other tree leaf preserves connectivity and all attachments
+and gives a smaller model. A spanning tree therefore has at most four
+leaves and at least two distinct singleton attachments are necessary.
+At any vertex, all its incident edges in $G[A]$ extend together to a
+spanning tree, since they form a star. Each branch there contains a
+different tree leaf, proving the degree bound.
+
+If exactly two attachment sets are singletons, take a shortest path between
+their vertices. It is induced. If it omits any vertex of $A$, extend
+it to a spanning tree by adding one adjacent vertex at a time. The last
+vertex added is a leaf distinct from both singleton attachments, a
+contradiction.
+\end{proof}
+
+\section{Bounding the number of components}\label{sec:s5756}
+On an oriented induced path, a run for a vertex $x$ outside the path is
+a maximal nonempty block of consecutive neighbours of $x$. A gap is
+the nonempty block strictly between two consecutive runs.
+
+\begin{lemma}\label{lem:single}
+\leavevmode\phantomsection\label{def:d9}If only one vertex $a$ of $A$ sees $B$, then $H_A(\varnothing)$ has
+at most six components.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{def:d10}Suppose $w\in X$ has a unique neighbour in $A$. On any induced path
+in $A$ from $a$ to that neighbour, any $x\in X\setminus\{w\}$ has at
+most two runs. Indeed, if there are three or more runs, choose $s,t$
+in two different gaps. Replace $A$ by the path minus $s,t$ together with
+$x$, and take $s,t,w$ as its leaves. Every remaining piece sees $x$,
+and $a$ still sees $B$. The internal vertices $s,t$ miss $B$ and $w$
+and are nonadjacent since a run separates them. They each see the new
+centre along the path. With $B,Y$ unchanged, this model omits the third
+original leaf at $A$, a contradiction.
+
+If all three leaves have unique neighbours in $A$, there are at most
+three contacts. If two leaves have several neighbours there, then
+Lemma~\ref{lem:structure} makes $A$ a path from $a$ to the sole neighbour
+of the third leaf. The two-run bound gives at most $2+2+1$ components.
+
+In the remaining case only $x\in X$ has several neighbours in $A$.
+Take two shortest paths in $G[A]$ from $a$ to the sole neighbours
+of the other two leaves, allowing coincident endpoints and trivial
+paths. If $x$ misses their union, extend it by a shortest path in
+$G[A]$ to $A\cap N(x)$. The extension has just one neighbour of $x$,
+so is a proper connected subset of $A$ meeting all four attachments.
+This contradicts minimality. Thus the union already suffices and
+equals $A$. Each path contributes at most two runs for $x$, giving
+at most $2+2+2$ components including the other two contacts.
+\end{proof}
+
+\begin{lemma}\label{lem:marks}
+\leavevmode\phantomsection\label{def:d11}There exists $M_B\subseteq B$ with $\card{M_B}\le 3$ such that at most
+seven components of $H_A(M_B)$ contain contacts of $A$. The set $M_B$
+may be taken empty unless $G[A]$ is a path.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:single} we may assume that several vertices of $A$
+see $B$. If each leaf of $X$ has a unique neighbour in $A$ we are done.
+\leavevmode\phantomsection\label{def:d12}Otherwise Lemma~\ref{lem:structure} gives an induced path $P=G[A]$,
+oriented from the sole neighbour of a leaf $u$ to the sole neighbour
+of a leaf $w$. Write $x$ for the third leaf in $X$.
+
+\leavevmode\phantomsection\label{def:d13}Let $m$ count the runs for $x$. If $m\le 5$, the runs and the two
+endpoints already give the required bound. Otherwise write $r_i$ for
+the first vertex of run $i$. \phantomsection\label{def:d14}Let $Q$ be the prefix through $r_3$,
+$R$ the suffix starting at $r_4$, and $Z$ the union of gaps between
+runs $i$ and $i+1$ for $4\le i<m$. \phantomsection\label{def:d15}The set $D=\{r_1,r_2,r_3\}$ is
+independent since a gap separates consecutive runs. The vertices of
+$Z$ miss $Q$ by inducedness and the intervening $r_4$.
+
+\medskip
+\noindent\emph{Choosing a subset of $B$.}
+\leavevmode\phantomsection\label{def:d16}If $Q$ does not touch $B$, put $T=B$. Otherwise fix two of the
+three leaves in $Y$, forming a pair $Y'$. Take an inclusion-minimal
+$T\subseteq B$ such that $Q\cup T$ is connected and both members of
+$Y'$ see $T$. Such a set exists since $B$ itself works.
+At most two vertices in $T$ see $Q$. To see this in the latter case,
+contract $Q$ in $G[Q\cup T]$ to a single root and extend the star of
+all edges at the root to a spanning tree. Choose in $T$ a neighbour
+of each member of $Y'$. Every tree leaf except possibly the root is
+chosen, since any unchosen nonroot leaf could be removed from $T$.
+Each branch at the root contains such a chosen leaf. This argument
+allows $T$ to be disconnected.
+
+\medskip
+\noindent\emph{At most one gap in $Z$ contains a vertex missing $T$.}
+\leavevmode\phantomsection\label{def:d17}Suppose $s,t$ in different such gaps miss $T$. If $Q$ does not touch
+$B$, keep $B,Y$ and use
+\[
+ (P\setminus\{s,t\})\cup\{x\}
+ \quad\text{with leaves }s,t,w.
+\]
+An edge to $B$ survives since $s,t$ miss $T=B$. If $Q$ touches $B$,
+use instead the two centres and respective leaf sets
+\[
+ \begin{array}{c@{\qquad}c}
+ (R\setminus\{s,t\})\cup\{x\} & \{s,t,w\}\\
+ Q\cup T & \{u\}\cup Y'.
+ \end{array}
+\]
+Here $xr_1$ joins the centres. In both constructions each piece
+remaining after removal of $s,t$ contains a neighbour of $x$.
+The vertices $s,t$ are independent internal path vertices with
+neighbours in the retained pieces. They miss $Q,T$ and both endpoint
+leaves. The vertex $w$ sees only the final vertex in $A$, and $u$
+only the first. The old leaves in $Y$ miss $A\cup X$. These facts
+give all required adjacencies and nonadjacencies. The first model
+omits $u$, the second the unchosen member of $Y$, contradicting
+minimum order in both cases.
+
+\medskip
+\noindent\emph{Three marks suffice.}
+Choose an inclusion-minimal $M_B\subseteq T$ satisfying
+\[
+ Z\cap\nb(M_B)=Z\cap\nb(T).
+\]
+By minimality, each member has a private neighbour in $Z$, a vertex
+seeing that member and no other member of $M_B$. Otherwise we could
+remove the member without changing the cover. If $\card{M_B}>3$,
+choose two members missing $Q$, possible by the bound on $T$. \phantomsection\label{def:d18}Call the private neighbours $s,t$ in path order and let
+$b$ be the member seeing $t$. In particular $s$ misses $b$.
+
+Use $\{x\}$ and the suffix of $P$ strictly after $s$ as centres, with
+leaf sets $D$ and $\{s,b,w\}$, respectively. The suffix contains the
+run following the gap of $s$, hence sees $x$. The vertices $s,b,w$
+see the suffix at the successor of $s$, at $t$, and at the endpoint,
+respectively. They are independent and miss $x$ and $D$.
+Indeed $b$ misses $Q$ and all of $X$, and $s$ lies in $Z$ and
+differs from the last vertex of $P$. Also $D$ misses the suffix. This is a smaller model omitting
+$u$. The argument applies even if $s,t$ are in the same gap.
+
+Thus $\card{M_B}\le 3$. Outside the first three gaps at most one gap
+fails to be covered by $\nb(M_B)$. The runs of neighbours of $x$ are
+therefore joined into at most five pieces in $H_A(M_B)$. The contacts
+of $u,w$ contribute at most two more.
+\end{proof}
+
+\section{Algorithm}\label{sec:s11773}
+We use the disjoint connected subgraphs theorem of Robertson and
+Seymour in the form stated in~\cite[p.~60]{kmpsv}. For a fixed total
+number of prescribed vertices, one can decide in cubic time whether
+pairwise disjoint prescribed sets have pairwise disjoint connected
+supersets. We use two nonempty prescribed sets in one connected graph.
+There the supersets extend to a partition into two connected parts by
+repeatedly assigning an unassigned vertex to a neighbouring part.
+Connectivity guarantees such a step until all vertices are assigned,
+and the final parts necessarily touch. \phantomsection\label{def:d25}Equivalently, this is the rooted
+contraction to $K_2$ of~\cite[Lemma~1]{fkp}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\leavevmode\phantomsection\label{def:d19}Reject if $n<8$. Enumerate two disjoint triples $X,Y$ with $X\cup Y$
+independent, and put $V_0=V(G)\setminus(X\cup Y)$. \phantomsection\label{def:d20}Enumerate sets
+$M_A,M_B,E_A,E_B\subseteq V_0$ subject to
+\[
+ \card{M_A},\card{M_B}\le 3,\qquad \card{E_A}+\card{E_B}\le 12.
+\]
+\leavevmode\phantomsection\label{def:d21}Form the two sets
+\begin{align*}
+ S_A&=V_0\cap\big(\nb(X)\cup(\nb(M_B)\setminus E_B)\big),\\
+ S_B&=V_0\cap\big(\nb(Y)\cup(\nb(M_A)\setminus E_A)\big).
+\end{align*}
+Choose at most seven components of $G[S_A\setminus S_B]$ and at
+most seven of $G[S_B\setminus S_A]$, enumerating all choices.
+\leavevmode\phantomsection\label{def:d22}Denote the respective unions by $C_A,C_B$. Require every member
+of $X$ to see $C_A$ and every member of $Y$ to see $C_B$.
+These requirements make both selections nonempty.
+
+In the graph induced by
+\[
+ C_A\cup C_B\cup\big(V_0\setminus\nb(X\cup Y)\big)
+\]
+contract each chosen component separately. Thus vertices outside the
+chosen components missing every leaf remain available to either side.
+\leavevmode\phantomsection\label{def:d23}Let $Z_A,Z_B$ be the two sets of component images, including images
+of singleton components. If all these vertices are in a single
+connected component, test that component for a connected bipartition
+with prescribed sets $Z_A,Z_B$. Accept if any test succeeds, and reject
+otherwise.
+
+\medskip
+\noindent\emph{Soundness.}
+Expand the two parts of a successful partition by restoring the
+contracted components. This gives disjoint connected centres that
+touch. Since $S_B$ contains every neighbour of $Y$ in $V_0$, the set
+$C_A$ misses $Y$. Likewise $C_B$ misses $X$. All remaining vertices
+of the two parts miss every leaf. The individual attachment checks
+and independence of the leaves give exactly the required model,
+regardless of the choices of marks and exceptions.
+
+\medskip
+\noindent\emph{Completeness.}
+Take a minimum model and choose its leaf triples. Use
+Lemma~\ref{lem:marks} in both directions in this model, taking the
+empty set whenever the corresponding centre is not a path. Choose
+\[
+ E_A=A\cap\nb(M_A),\qquad E_B=B\cap\nb(M_B).
+\]
+If one mark set is empty, Lemma~\ref{lem:structure} gives at most
+$3\cdot4$ exceptions in total. If both are nonempty, both centres
+are paths, giving at most $2\cdot3\cdot2$ exceptions in total.
+
+Since $X$ misses $B$ and the exceptions remove every neighbour of
+$M_B$ in $B$, the set $S_A$ avoids $B$. Likewise $S_B$ avoids $A$.
+In particular
+\[
+ G[A\cap(S_A\setminus S_B)]=H_A(M_B).
+\]
+Passing to $G[S_A\setminus S_B]$ can merge components meeting contacts
+of $A$ but cannot split them. Select precisely the components meeting
+these contacts, at most seven, and do the same on the other side.
+These components meet the individual leaf requirements.
+Every selected component meets its own centre and avoids the opposite
+centre. Consequently $A\cup C_A$ and $B\cup C_B$ are disjoint,
+connected and adjacent. Every original contact lies in a selection,
+so all vertices of these enlarged centres survive the vertex restriction.
+Their images after contraction give disjoint connected supersets of
+the prescribed sets in one component. The partition test succeeds.
+
+\medskip
+\noindent\emph{Time bound.}
+For each choice of the leaves, marks and exceptions, each family of
+components has size at most $n$. The number of choices is therefore
+$O(n^{6+6+12+14})=O(n^{38})$. Using an adjacency matrix, the graph
+operations per choice take $O(n^2)$ time. The cubic-time test has at
+most fourteen prescribed vertices, so the total time is $O(n^{41})$.
+\end{proof}
+
+\section{Open problems}
+Does the same method apply to the double star with four leaves at each centre? With five attachment sets the spanning-tree argument can leave three forced ends. One would need a replacement for the argument on a single induced path. Even for $\ds$, can one avoid enumerating the exceptional vertices individually?
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the programs in \texttt{code/} are available at \url{https://github.com/yspennstate/double-star-induced-minor}. No data set is used. The programs check small graphs and substitutions on paths. The algorithmic bound uses no computational assumptions. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and the first draft. Claude (Anthropic) revised the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{empt}
+T.~Eagling-Vose, B.~Martin, D.~Paulusma and N.~Trotignon,
+On detecting $H$-induced minors for small $H$,
+arXiv:2604.24216 (2026).
+\bibitem{fkp}
+J.~Fiala, M.~Kami\'nski and D.~Paulusma,
+Detecting induced star-like minors in polynomial time,
+\emph{Journal of Discrete Algorithms} \textbf{17} (2012), 74--85.
+\bibitem{kmpsv}
+W.~Kern, B.~Martin, D.~Paulusma, S.~Smith and E.~J.~van Leeuwen,
+Disjoint paths and connected subgraphs for $H$-free graphs,
+\emph{Theoretical Computer Science} \textbf{898} (2022), 59--68.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$D_{p,q},p,q$ & Double star and numbers of leaves at its centres. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$G,n,H$ & Host graph, its order and the fixed target. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$O(\cdot)$ & Asymptotic upper bound for a fixed target. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$G[S],S,V(G)$ & Induced subgraph, vertex subset and vertex set. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$N(v),\nb(S),v$ & Open neighbourhood of a vertex and union of neighbourhoods of the members of a set. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$\ds$ & Target model with six leaves and two connected centre bags. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$A,B,X,Y$ & Centre bags and their respective leaf triples. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$k,P,p_i$ & Number of isolated contacts, path and its vertices in the example. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$u,w,x,b$ & Two pendants, the odd-position neighbour and the vertex complete to the path. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$M,H_A(M),H_B$ & Marks in the opposite bag and induced graphs on contacts and neighbours of marks. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$a$ & Sole vertex of the first bag touching the second in the single attachment case. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$w,x,s,t$ & Leaf with one neighbour, another leaf and vertices chosen in separate gaps. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$M_B$ & Marks in the second bag used to join contacts in the first. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$P,u,w,x$ & Path forming the first centre, two endpoint leaves and the remaining leaf. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$m,r_i$ & Number of runs and first vertex of run $i$. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$Q,R,Z$ & Prefix, suffix and union of gaps after the fourth run begins. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$D$ & First vertices of the first three runs. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$T,Y'$ & Subset of the opposite bag and retained pair of leaves. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$s,t$ & Vertices missing the chosen subset in different gaps. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$s,t,b$ & Private neighbours in path order and the mark seeing the later one. & \hyperref[sec:s5756]{\S\ref*{sec:s5756}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+$X,Y,V_0$ & Guessed leaves and remaining vertices. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d19]{p.~\pageref*{def:d19}}}\\[4pt]
+$M_A,M_B,E_A,E_B$ & Guessed marks and exceptions in the two bags. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d20]{p.~\pageref*{def:d20}}}\\[4pt]
+$S_A,S_B$ & Candidate vertex sets before overlap removal. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d21]{p.~\pageref*{def:d21}}}\\[4pt]
+$C_A,C_B$ & Unions of selected components. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d22]{p.~\pageref*{def:d22}}}\\[4pt]
+$Z_A,Z_B$ & Prescribed sets after component contraction. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d23]{p.~\pageref*{def:d23}}}\\[4pt]
+$\card S$ & Number of elements of a finite set. & \hyperref[sec:s1516]{\S\ref*{sec:s1516}} & \mbox{\hyperref[def:d24]{p.~\pageref*{def:d24}}}\\[4pt]
+$K_2$ & Two-vertex complete graph in the rooted contraction test. & \hyperref[sec:s11773]{\S\ref*{sec:s11773}} & \mbox{\hyperref[def:d25]{p.~\pageref*{def:d25}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
